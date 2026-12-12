@@ -227,13 +227,18 @@
   visibility: visible;
 }
 
-#cube text {
+.cube-label {
   fill: currentColor;
   stroke: var(--paper);
   stroke-width: 3;
   paint-order: stroke;
   font: .9375rem ui-monospace, monospace;
   text-anchor: middle;
+}
+
+.cube-label-below {
+  /* Give the text room to grow upward from its baseline. */
+  transform: translateY(calc(20px + 1em));
 }
 
 .challenge-path {
@@ -266,15 +271,41 @@
 }
 
 @media (forced-colors: active) {
+  .challenge-play {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .challenge-actions button {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .challenge-actions button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  #cube {
+    color: CanvasText;
+  }
+
   .is-visited .cube-dot {
     fill: CanvasText;
   }
 
   .cube-dot, .cube-current-ring {
+    fill: Canvas;
     stroke: CanvasText;
   }
 
-  #cube-path {
-    stroke: Highlight;
+  #cube-edges, #cube-path {
+    stroke: CanvasText;
+  }
+
+  .cube-label {
+    stroke: Canvas;
   }
 }

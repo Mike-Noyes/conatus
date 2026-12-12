@@ -51,7 +51,7 @@ const cards = worlds.map(world => {
 // Project the three bit directions onto the page.
 const points = worlds.map(world => [
   53 + (world & 1 ? 176 : 0) + (world & 4 ? 78 : 0),
-  188 - (world & 2 ? 104 : 0) - (world & 4 ? 55 : 0)
+  228 - (world & 2 ? 126 : 0) - (world & 4 ? 74 : 0)
 ]);
 
 function svgElement(tag, attributes) {
@@ -76,7 +76,15 @@ for (const world of worlds) {
 const vertices = worlds.map(world => {
   const [x, y] = points[world];
   const vertex = svgElement("g", { transform: `translate(${x} ${y})` });
-  const label = svgElement("text", { y: world & 2 ? -16 : 27 });
+  const upper = Boolean(world & 2);
+  const rear = Boolean(world & 4);
+  // Move the labels beside a depth edge away from that edge.
+  const labelX = upper ? (rear ? 0 : -21) : (rear ? 14 : 0);
+  const label = svgElement("text", {
+    x: labelX,
+    y: upper ? -28 : 0,
+    class: upper ? "cube-label" : "cube-label cube-label-below"
+  });
   label.textContent = digits(world);
   vertex.append(
     svgElement("circle", { class: "cube-current-ring", r: 12 }),
