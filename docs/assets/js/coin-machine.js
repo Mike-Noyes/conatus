@@ -105,12 +105,15 @@ async function animateExchange() {
   const a = coins[1].querySelector("svg");
   const b = coins[2].querySelector("svg");
   if (!a.animate) return;
-  const distance = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+  const aFace = a.getBoundingClientRect();
+  const distance = b.getBoundingClientRect().left - aFace.left;
+  const arc = aFace.height / 3;
   const animations = [a, b].map((coin, index) => {
     const direction = index === 0 ? 1 : -1;
+    // Leave space between the faces where their paths cross.
     return coin.animate([
       { transform: "translate(0, 0)" },
-      { transform: `translate(${distance * direction / 2}px, ${18 * direction}px)` },
+      { transform: `translate(${distance * direction / 2}px, ${arc * direction}px) scale(.64)` },
       { transform: `translate(${distance * direction}px, 0)` }
     ], { duration: 360, easing: "ease-in-out" });
   });

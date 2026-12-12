@@ -1,3 +1,8 @@
+.logic-workshop-page .bitcoins-intro h1 {
+  font-size: clamp(2rem, 6.5vw, 4.6rem);
+  overflow-wrap: break-word;
+}
+
 .coin-machine-page {
   font-size: 1.0625rem;
 }
@@ -26,7 +31,10 @@
 
 .machine-coins {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --control-width: min(3.85em, 52cqi);
+  grid-template-columns: minmax(min(3.85em, 52%), 1fr) repeat(2, minmax(0, 1fr));
+  container-type: inline-size;
+  align-items: end;
   gap: 6px;
   text-align: center;
 }
@@ -39,7 +47,8 @@
 }
 
 .machine-slot .coin {
-  width: min(100%, 88px);
+  /* Match the two target slots when Control needs a wider label. */
+  width: min(100%, 88px, calc((100cqi - var(--control-width) - 12px) / 2));
   margin-inline: auto;
 }
 
@@ -94,7 +103,7 @@
 .machine-route-labels,
 .machine-route-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(26px, 2.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(3.1rem, 1fr) minmax(0, 2.5fr) minmax(3.1rem, 1fr);
   gap: 4px;
   align-items: center;
   text-align: center;
@@ -130,6 +139,10 @@
   height: 4.5rem;
 }
 
+.machine-route-row:last-child div {
+  padding-block: .2rem;
+}
+
 .machine-path {
   fill: none;
   stroke: #657467;
@@ -148,6 +161,10 @@
 .machine-history,
 .machine-notes {
   margin: clamp(24px, 5vw, 42px) 0;
+}
+
+.machine-history h2 {
+  font-size: 1.75rem;
 }
 
 .machine-history p {
@@ -201,6 +218,10 @@
   text-underline-offset: .2em;
 }
 
+:is(.logic-workshop-page, .coin-machine-page) a:focus-visible {
+  outline-color: #886231;
+}
+
 .machine-notes summary:focus-visible,
 .machine-actions button:focus-visible {
   outline: 3px solid #886231;
@@ -232,6 +253,10 @@
     color: GrayText;
   }
 
+  .coin-machine-page .coin-face {
+    stroke: CanvasText;
+  }
+
   .machine-path {
     stroke: GrayText;
   }
@@ -245,6 +270,7 @@
     padding: 5px 9px 7px;
   }
 
+  .logic-workshop-page a:focus-visible,
   .coin-machine-page :is(a, button, summary):focus-visible {
     outline-color: Highlight;
   }
