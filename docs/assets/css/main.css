@@ -85,21 +85,30 @@
 }
 
 .byte-tray {
+  container-type: inline-size;
   padding: clamp(9px, 2vw, 20px);
   border-radius: 8px;
   background: #fbf9f3;
   color: #242625;
 }
 
-.coins, .weights:not([hidden]) {
+.coins {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: clamp(3px, 1vw, 10px);
 }
 
+/* Keep each place value under its coin when the tray needs two rows. */
+@container (max-width: 15rem) {
+  .coins {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .coin {
   display: grid;
   place-items: center;
+  width: 100%;
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -148,7 +157,8 @@
   display: initial;
 }
 
-.weights {
+.coin-weight {
+  display: block;
   color: var(--garden);
   text-align: center;
   font-size: .78rem;
@@ -156,9 +166,14 @@
   margin-top: 6px;
 }
 
+.hide-weights .coin-weight {
+  display: none;
+}
+
 .readouts {
+  --readout-width: 6rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--readout-width)), 1fr));
   gap: 8px 14px;
   margin: 14px 0 0;
   padding-top: 12px;
@@ -175,6 +190,10 @@
   font: 600 clamp(1.1rem, 2vw, 1.4rem)/1.25 ui-monospace, monospace;
 }
 
+.readouts dt, .readouts dd {
+  overflow-wrap: anywhere;
+}
+
 .byte-status {
   position: absolute;
   width: 1px;
@@ -185,28 +204,23 @@
   white-space: nowrap;
 }
 
-.byte-actions {
+.byte-actions, .byte-transforms {
   display: grid;
   gap: 8px;
 }
 
-.byte-actions .controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.byte-actions .byte-arithmetic {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .byte-actions button {
+  flex: 1 1 calc((100% - 8px) / 2);
+  max-width: 100%;
   min-height: 44px;
   padding: 6px 4px;
   border-color: #a9b4a8;
   font-size: .875rem;
+  overflow-wrap: break-word;
 }
 
 .byte-actions .byte-arithmetic button {
+  flex-basis: calc((100% - 16px) / 3);
   color: var(--garden);
   background: var(--paper);
   font-size: 1rem;
@@ -309,7 +323,7 @@
   }
 
   .readouts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --readout-width: max(6rem, (100% - 14px) / 2);
   }
 
   .byte-help dl {

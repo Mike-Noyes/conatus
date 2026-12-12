@@ -32,7 +32,13 @@
         <path class="coin-stroke" d="M44 21V67" />
       </svg>`;
     button.addEventListener("click", () => update(byte ^ place));
-    coins.append(button);
+    const weight = document.createElement("span");
+    weight.className = "coin-weight";
+    weight.setAttribute("aria-hidden", "true");
+    weight.textContent = place;
+    const slot = document.createElement("div");
+    slot.append(button, weight);
+    coins.append(slot);
     return button;
   });
 
@@ -65,9 +71,8 @@
   }
 
   const showWeights = document.getElementById("show-weights");
-  const weights = document.getElementById("weights");
   function updateWeights() {
-    weights.hidden = !showWeights.checked;
+    coins.classList.toggle("hide-weights", !showWeights.checked);
   }
   showWeights.addEventListener("change", updateWeights);
   window.addEventListener("pageshow", updateWeights);

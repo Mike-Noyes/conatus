@@ -31,7 +31,7 @@
           <p>Flip any coin, then see what you can make.</p>
         </div>
         <label class="place-value-toggle" hidden>
-          <input id="show-weights" type="checkbox" aria-controls="weights" checked>
+          <input id="show-weights" type="checkbox" checked>
           Show place values
         </label>
       </div>
@@ -39,9 +39,6 @@
       <div class="playground-body" id="byte-instrument" hidden>
         <div class="byte-tray">
           <div id="coins" class="coins" role="group" aria-label="Eight coins, highest place value first"></div>
-          <div id="weights" class="weights" aria-hidden="true">
-            <span>128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span>
-          </div>
           <dl class="readouts">
             <div><dt>Binary</dt><dd id="binary"></dd></div>
             <div><dt>Decimal</dt><dd id="decimal"></dd></div>
@@ -56,13 +53,19 @@
             <button type="button" id="decrement" aria-label="Decrement by one">−1</button>
             <button type="button" id="double" aria-label="Multiply by two">×2</button>
           </div>
-          <div class="controls byte-transforms" role="group" aria-label="Transform the coins">
-            <button type="button" id="complement">Complement</button>
-            <button type="button" id="reverse">Reverse</button>
-            <button type="button" id="rotate-left">Rotate left</button>
-            <button type="button" id="rotate-right">Rotate right</button>
-            <button type="button" id="shift-left">Shift left</button>
-            <button type="button" id="shift-right">Shift right</button>
+          <div class="byte-transforms" role="group" aria-label="Transform the coins">
+            <div class="controls">
+              <button type="button" id="complement">Complement</button>
+              <button type="button" id="reverse">Reverse</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="rotate-left">Rotate left</button>
+              <button type="button" id="rotate-right">Rotate right</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="shift-left">Shift left</button>
+              <button type="button" id="shift-right">Shift right</button>
+            </div>
           </div>
           <div class="controls byte-setup" role="group" aria-label="Start with a new byte">
             <button type="button" id="random">Randomize</button>
