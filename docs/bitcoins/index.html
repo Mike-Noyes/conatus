@@ -1,1 +1,126 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BitCoins | Conatus Creatives</title><link rel="stylesheet" href="../assets/css/main.css"><header><a href="../index.html">CONATUS CREATIVES</a><nav aria-label="Main"><a href="../index.html">Home</a> <a href="../curiosities/">Curiosities</a> <a href="../gardens/">Gardens</a> <a href="../print-and-play/">Print & Play</a></nav></header><main><small>Mathematical Curiosity 001</small><h1>BitCoins</h1><h2>The Pocket Byte</h2><p>Eight coins. One byte. 256 possibilities. Flip any coin to change the world.</p><div id="coins" class="coins"></div><div class="weights"><span>128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span></div><div class="readouts" aria-live="polite"><div>Decimal<strong id="decimal"></strong></div><div>Hexadecimal<strong id="hex"></strong></div><div>ASCII<strong id="ascii"></strong></div></div><div class="controls"><button id="complement">Complement</button><button id="reverse">Reverse</button><button id="random">Randomize</button><button id="reset">Reset</button></div><h2>Try this</h2><p>Make 42. Make the letter A. Can you predict what happens to a number when you flip every coin?</p><h2><a href="puzzles/">The Eight Worlds Challenge</a></h2><p>Visit every arrangement of three coins and return to the beginning.</p><p><a href="../print-and-play/">Print & Play library</a></p></main><footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer><script src="../assets/js/byte.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BitCoins — The Pocket Byte | Conatus Creatives</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script src="../assets/js/byte.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../curiosities/">Curiosities</a>
+      <a href="../gardens/">Gardens</a>
+      <a href="../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="bitcoins-intro">
+      <small>Mathematical Curiosity 001</small>
+      <h1>BitCoins <span>— The Pocket Byte</span></h1>
+      <p>Eight coins. One byte. 256 possibilities.</p>
+    </div>
+
+    <section class="playground" id="binary-playground" aria-labelledby="playground-title">
+      <div class="playground-heading">
+        <div>
+          <h2 id="playground-title">Binary Playground</h2>
+          <p>Flip any coin, then see what you can make.</p>
+        </div>
+        <label class="place-value-toggle" hidden>
+          <input id="show-weights" type="checkbox" aria-controls="weights" checked>
+          Show place values
+        </label>
+      </div>
+      <noscript><p>Enable JavaScript to play with the coins.</p></noscript>
+      <div class="playground-body" id="byte-instrument" hidden>
+        <div class="byte-tray">
+          <div id="coins" class="coins" role="group" aria-label="Eight coins, highest place value first"></div>
+          <div id="weights" class="weights" aria-hidden="true">
+            <span>128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span>
+          </div>
+          <dl class="readouts">
+            <div><dt>Binary</dt><dd id="binary"></dd></div>
+            <div><dt>Decimal</dt><dd id="decimal"></dd></div>
+            <div><dt>Hexadecimal</dt><dd id="hex"></dd></div>
+            <div><dt>ASCII</dt><dd id="ascii"></dd></div>
+          </dl>
+          <div id="byte-status" class="byte-status" role="status"></div>
+        </div>
+        <div class="byte-actions">
+          <div class="controls byte-arithmetic" role="group" aria-label="Arithmetic">
+            <button type="button" id="increment" aria-label="Increment by one">+1</button>
+            <button type="button" id="decrement" aria-label="Decrement by one">−1</button>
+            <button type="button" id="double" aria-label="Multiply by two">×2</button>
+          </div>
+          <div class="controls byte-transforms" role="group" aria-label="Transform the coins">
+            <button type="button" id="complement">Complement</button>
+            <button type="button" id="reverse">Reverse</button>
+            <button type="button" id="rotate-left">Rotate left</button>
+            <button type="button" id="rotate-right">Rotate right</button>
+            <button type="button" id="shift-left">Shift left</button>
+            <button type="button" id="shift-right">Shift right</button>
+          </div>
+          <div class="controls byte-setup" role="group" aria-label="Start with a new byte">
+            <button type="button" id="random">Randomize</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <details class="byte-help" id="byte-help" hidden>
+        <summary>What do the buttons do?</summary>
+        <dl>
+          <dt>+1, −1, ×2</dt><dd>Add one, subtract one, or double. The result wraps around at 256, so 255 + 1 lands on 0.</dd>
+          <dt>Complement</dt><dd>Flip every coin.</dd>
+          <dt>Reverse</dt><dd>Read the coins in the opposite order.</dd>
+          <dt>Rotate</dt><dd>Move every coin one place. The coin leaving one end returns at the other.</dd>
+          <dt>Shift</dt><dd>Move every coin one place. The coin leaving falls away and a zero fills the gap.</dd>
+          <dt>Randomize</dt><dd>Pick any of the 256 arrangements at random.</dd>
+          <dt>Reset</dt><dd>Set every coin to zero.</dd>
+        </dl>
+        <p>ASCII shows printable characters, including Space.</p>
+      </details>
+    </section>
+
+    <section class="bitcoins-worlds" aria-labelledby="worlds-title">
+      <h2 id="worlds-title">Explore the worlds</h2>
+      <div class="bitcoins-world-grid">
+        <article class="bitcoins-world is-available">
+          <small>Play now</small>
+          <h3><a href="#binary-playground">Binary Playground</a></h3>
+          <p>Make 42, find the letter A, or see how far one coin can travel.</p>
+        </article>
+        <article class="bitcoins-world is-available">
+          <small>Play now</small>
+          <h3>Puzzle Collection</h3>
+          <p><a href="puzzles/">The Eight Worlds Challenge</a> invites you to visit every arrangement of three coins and return to the start.</p>
+        </article>
+        <article class="bitcoins-world">
+          <small>Printables in development</small>
+          <h3><a href="../print-and-play/">Print &amp; Play</a></h3>
+          <p>Visit the library to see which paper tools are taking shape.</p>
+        </article>
+        <article class="bitcoins-world">
+          <small>In development</small>
+          <h3>Secret Messages</h3>
+          <p>Turn letters into coins and pass a message to a friend.</p>
+        </article>
+        <article class="bitcoins-world">
+          <small>In development</small>
+          <h3>Pattern Worlds</h3>
+          <p>Grow patterns from flips, repeats, and symmetries.</p>
+        </article>
+        <article class="bitcoins-world">
+          <small>In development</small>
+          <h3>Logic Workshop</h3>
+          <p>Combine coins to build rules of your own.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>
