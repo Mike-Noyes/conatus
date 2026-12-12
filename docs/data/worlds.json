@@ -1,0 +1,12 @@
+[
+  {
+    "id": "001",
+    "name": "BitCoins",
+    "path": "bitcoins/"
+  },
+  {
+    "id": "002",
+    "name": "Fluid Worlds",
+    "path": "fluid-worlds/"
+  }
+]
