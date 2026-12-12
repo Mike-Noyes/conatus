@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lonely One | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/puzzle-collection.css">
+  <script type="module" src="../../../assets/js/puzzle-board.js"></script>
+</head>
+<body class="puzzle-page">
+  <header>
+    <a href="../../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../../../curiosities/">Curiosities</a>
+      <a href="../../../gardens/">Gardens</a>
+      <a href="../../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="puzzle-intro">
+      <a href="../">← Puzzle Collection</a>
+      <small>Puzzle 004</small>
+      <h1>The Lonely One</h1>
+      <p id="puzzle-instructions">Can you make every coin black? Choose a coin, then choose a dashed neighbor to flip both together. The two ends of the row are separate.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to play online. You can also follow the physical-play instructions below.</p></noscript>
+    <div class="puzzle-layout">
+      <section class="playground puzzle-play" id="puzzle-play" data-puzzle="lonely-one" aria-label="Puzzle board" hidden>
+        <div class="puzzle-tray">
+          <div class="puzzle-target-block">
+            <h2 class="puzzle-board-title">Target</h2>
+            <div id="puzzle-target" class="puzzle-row puzzle-target" role="img" aria-label="0 0 0 0 0 0 0 0"></div>
+          </div>
+          <h2 class="puzzle-board-title" id="puzzle-row-title">Your coins</h2>
+          <div id="puzzle-coins" class="puzzle-row puzzle-board" role="group" aria-labelledby="puzzle-row-title" aria-describedby="puzzle-instructions"></div>
+          <dl class="puzzle-metrics">
+            <div><dt>Moves</dt><dd id="puzzle-moves"></dd></div>
+          <div><dt>White coins (ones)</dt><dd id="puzzle-whites"></dd></div>
+          </dl>
+          <p id="puzzle-status" class="puzzle-status"></p>
+          <p id="puzzle-announcement" class="byte-status" role="status"></p>
+        </div>
+        <div class="controls puzzle-actions">
+          <button type="button" id="puzzle-undo">Undo</button>
+          <button type="button" id="puzzle-restart">Restart</button>
+        </div>
+      </section>
+      <div class="puzzle-notes">
+        <details class="puzzle-note">
+          <summary>Try a hint</summary>
+          <p>Watch the white coin count. What numbers can you reach after a few different moves?</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Reveal the math</summary>
+          <p>A pair of black coins adds two whites. A pair of white coins removes two. A mixed pair leaves the white count unchanged. Every move changes the count by an even number, so its parity (whether it is odd or even) stays the same.</p>
+          <p>The row starts with one white coin, an odd count. An all-black row would have zero whites, an even count. That makes the target impossible to reach with these moves.</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Play with real BitCoins</summary>
+          <p>Lay out eight black coins in a row and turn the fourth from the left white. Pick two coins side by side and flip both. Keep the row straight and see if you can make every coin black.</p>
+        </details>
+      </div>
+    </div>
+
+    <section class="puzzle-invitation" aria-labelledby="invent-title">
+      <h2 id="invent-title">Invent a puzzle</h2>
+      <p>Change the starting arrangement, the moves you allow, or the goal. Try your new puzzle with a friend.</p>
+    </section>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>

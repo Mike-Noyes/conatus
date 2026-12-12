@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Three-Flip Puzzle | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/puzzle-collection.css">
+  <script type="module" src="../../../assets/js/puzzle-board.js"></script>
+</head>
+<body class="puzzle-page">
+  <header>
+    <a href="../../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../../../curiosities/">Curiosities</a>
+      <a href="../../../gardens/">Gardens</a>
+      <a href="../../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="puzzle-intro">
+      <a href="../">← Puzzle Collection</a>
+      <small>Puzzle 002</small>
+      <h1>The Three-Flip Puzzle</h1>
+      <p id="puzzle-instructions">Turn all eight coins white. Choose any three coins, then flip them together in one move. Choose a selected coin again to deselect it.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to play online. You can also follow the physical-play instructions below.</p></noscript>
+    <div class="puzzle-layout">
+      <section class="playground puzzle-play" id="puzzle-play" data-puzzle="three-flip" aria-label="Puzzle board" hidden>
+        <div class="puzzle-tray">
+          <div class="puzzle-target-block">
+            <h2 class="puzzle-board-title">Target</h2>
+            <div id="puzzle-target" class="puzzle-row puzzle-target" role="img" aria-label="1 1 1 1 1 1 1 1"></div>
+          </div>
+          <h2 class="puzzle-board-title" id="puzzle-row-title">Your coins</h2>
+          <div id="puzzle-coins" class="puzzle-row puzzle-board" role="group" aria-labelledby="puzzle-row-title" aria-describedby="puzzle-instructions"></div>
+          <dl class="puzzle-metrics">
+            <div><dt>Moves</dt><dd id="puzzle-moves"></dd></div>
+          <div><dt>White coins (ones)</dt><dd id="puzzle-whites"></dd></div>
+          </dl>
+          <p id="puzzle-status" class="puzzle-status"></p>
+          <p id="puzzle-announcement" class="byte-status" role="status"></p>
+        </div>
+        <div class="controls puzzle-actions">
+          <button type="button" id="puzzle-flip" class="puzzle-primary">Flip three</button>
+          <button type="button" id="puzzle-undo">Undo</button>
+          <button type="button" id="puzzle-restart">Restart</button>
+        </div>
+      </section>
+      <div class="puzzle-notes">
+        <details class="puzzle-note">
+          <summary>Try a hint</summary>
+          <p>How many individual flips will it take to touch every coin? Also watch what happens to the number of white coins on each move.</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Reveal the math</summary>
+          <p>Every coin needs an odd number of flips to finish white, so you need at least eight individual flips. Three flips per move means at least three moves. Each move also changes the white count from even to odd or odd to even. You start and finish with an even count, so the number of moves must be even. That brings the lower bound to four.</p>
+          <p>Number the positions 1–8 from left to right. Flip 1, 2, 3; then 1, 2, 4; then 1, 5, 6; then 2, 7, 8. Coins 1 and 2 turn over three times each, and the others turn over once.</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Play with real BitCoins</summary>
+          <p>Line up eight BitCoins black side up. Point out three different coins, then turn them all over before choosing again. Try to finish with every coin white.</p>
+        </details>
+      </div>
+    </div>
+
+    <section class="puzzle-invitation" aria-labelledby="invent-title">
+      <h2 id="invent-title">Invent a puzzle</h2>
+      <p>Change the starting arrangement, the moves you allow, or the goal. Try your new puzzle with a friend.</p>
+    </section>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>

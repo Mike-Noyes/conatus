@@ -1,7 +1,22 @@
 [
   {
     "id": "BC-001",
-    "title": "Eight Worlds",
+    "title": "The Eight Worlds Challenge",
     "path": "bitcoins/puzzles/"
+  },
+  {
+    "id": "BC-002",
+    "title": "The Three-Flip Puzzle",
+    "path": "bitcoins/puzzle-collection/three-flip/"
+  },
+  {
+    "id": "BC-003",
+    "title": "The Alternating World",
+    "path": "bitcoins/puzzle-collection/alternating-world/"
+  },
+  {
+    "id": "BC-004",
+    "title": "The Lonely One",
+    "path": "bitcoins/puzzle-collection/lonely-one/"
   }
 ]

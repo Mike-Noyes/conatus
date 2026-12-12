@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Alternating World | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/puzzle-collection.css">
+  <script type="module" src="../../../assets/js/puzzle-board.js"></script>
+</head>
+<body class="puzzle-page">
+  <header>
+    <a href="../../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../../../curiosities/">Curiosities</a>
+      <a href="../../../gardens/">Gardens</a>
+      <a href="../../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="puzzle-intro">
+      <a href="../">← Puzzle Collection</a>
+      <small>Puzzle 003</small>
+      <h1>The Alternating World</h1>
+      <p id="puzzle-instructions">Make the row alternate white and black. Choose a coin, then choose a dashed neighbor to exchange their places. Their faces stay up.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to play online. You can also follow the physical-play instructions below.</p></noscript>
+    <div class="puzzle-layout">
+      <section class="playground puzzle-play" id="puzzle-play" data-puzzle="alternating-world" aria-label="Puzzle board" hidden>
+        <div class="puzzle-tray">
+          <div class="puzzle-target-block">
+            <h2 class="puzzle-board-title">Target</h2>
+            <div id="puzzle-target" class="puzzle-row puzzle-target" role="img" aria-label="1 0 1 0 1 0 1 0"></div>
+          </div>
+          <h2 class="puzzle-board-title" id="puzzle-row-title">Your coins</h2>
+          <div id="puzzle-coins" class="puzzle-row puzzle-board" role="group" aria-labelledby="puzzle-row-title" aria-describedby="puzzle-instructions"></div>
+          <dl class="puzzle-metrics">
+            <div><dt>Exchanges</dt><dd id="puzzle-moves"></dd></div>
+          </dl>
+          <p id="puzzle-status" class="puzzle-status"></p>
+          <p id="puzzle-announcement" class="byte-status" role="status"></p>
+        </div>
+        <div class="controls puzzle-actions">
+          <button type="button" id="puzzle-undo">Undo</button>
+          <button type="button" id="puzzle-restart">Restart</button>
+        </div>
+      </section>
+      <div class="puzzle-notes">
+        <details class="puzzle-note">
+          <summary>Try a hint</summary>
+          <p>Start with the rightmost white coin. How far does it have to travel to reach its target position?</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Reveal the math</summary>
+          <p>Number the positions 1–8 from left to right. The white coins start at positions 1, 2, 3, 4, whose sum is 10. Their target positions are 1, 3, 5, 7, whose sum is 16. An exchange can increase this sum by at most one, so you need at least six exchanges.</p>
+          <p>Move the rightmost white coin from position 4 to 7 in three exchanges. Then move the next white coin from 3 to 5 in two, and the next from 2 to 3 in one.</p>
+        </details>
+        <details class="puzzle-note">
+          <summary>Play with real BitCoins</summary>
+          <p>Lay out four white coins followed by four black coins. Swap two coins that sit side by side, keeping their faces up. Aim for a white coin in every other position, starting at the left.</p>
+        </details>
+      </div>
+    </div>
+
+    <section class="puzzle-invitation" aria-labelledby="invent-title">
+      <h2 id="invent-title">Invent a puzzle</h2>
+      <p>Change the starting arrangement, the moves you allow, or the goal. Try your new puzzle with a friend.</p>
+    </section>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>
