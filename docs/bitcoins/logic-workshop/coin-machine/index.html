@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Coin Machine | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/coin-machine.css">
+  <script type="module" src="../../../assets/js/coin-machine.js"></script>
+</head>
+<body class="coin-machine-page">
+  <header>
+    <a href="../../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../../../curiosities/">Curiosities</a>
+      <a href="../../../gardens/">Gardens</a>
+      <a href="../../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="bitcoins-intro">
+      <a href="../">← Logic Workshop</a>
+      <h1>The Coin Machine</h1>
+      <p>Flip a coin, run the machine, and watch what moves.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to try the virtual machine. You can still play with physical BitCoins using the instructions below.</p></noscript>
+    <div id="machine" hidden>
+      <section class="playground machine-play" aria-labelledby="tray-title">
+        <div class="machine-layout">
+          <div>
+            <h2 id="tray-title">Coin tray</h2>
+            <p id="flip-help">Flipping any coin starts a new history at zero operations.</p>
+            <div class="byte-tray">
+              <p id="coin-face-help" hidden>Pressed means white (1). Unpressed means black (0).</p>
+              <div id="machine-coins" class="machine-coins" role="group" aria-label="Coin tray" aria-describedby="flip-help"></div>
+              <dl class="readouts">
+                <div><dt>Machine operations</dt><dd id="operation-count"></dd></div>
+                <div><dt>White coins</dt><dd id="white-count"></dd></div>
+              </dl>
+            </div>
+            <div class="controls machine-actions">
+              <button type="button" id="run-machine">Run machine</button>
+              <button type="button" id="undo-machine" aria-disabled="true">Undo</button>
+              <button type="button" id="restart-machine">Restart</button>
+            </div>
+            <p id="machine-status" role="status">Choose a coin to flip, or try running the machine.</p>
+          </div>
+
+          <figure class="machine-diagram">
+            <figcaption>
+              <h2>Coin paths</h2>
+              <p id="machine-route"></p>
+            </figcaption>
+            <div class="machine-route-labels" aria-hidden="true"><span>In</span><span>Out</span></div>
+            <div class="machine-route-row">
+              <span>Control</span>
+              <svg viewBox="0 0 200 24" aria-hidden="true"><path class="machine-path is-active" d="M6 12H194"/></svg>
+              <span>Control</span>
+            </div>
+            <div class="machine-route-row">
+              <div><span>A</span><span>B</span></div>
+              <svg id="target-paths" viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true">
+                <path id="straight-path" class="machine-path" d="M6 12H194 M6 64H194"/>
+                <path id="exchange-path" class="machine-path" d="M6 12C78 12 122 64 194 64 M6 64C78 64 122 12 194 12"/>
+              </svg>
+              <div><span>A</span><span>B</span></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="machine-history" aria-labelledby="history-title">
+        <h2 id="history-title">Experiment history</h2>
+        <p>Read each arrangement in the order Control, A, B.</p>
+        <ol id="machine-history" role="list"></ol>
+      </section>
+    </div>
+
+    <section class="machine-notes" aria-labelledby="try-title">
+      <h2 id="try-title">What do you notice?</h2>
+      <ul>
+        <li>What happens if you run the machine twice?</li>
+        <li>Can you change the number of white coins?</li>
+        <li>Can you always reconstruct the starting arrangement?</li>
+        <li>Can you invent a machine of your own?</li>
+      </ul>
+      <details>
+        <summary>Explore the mathematics</summary>
+        <p>A conditional operation chooses what to do based on a condition. This machine is a Fredkin gate. A white control (1) sends A to B’s place and B to A’s place. A black control (0) leaves them where they are. The control always stays as it was.</p>
+        <p>The machine only moves coins, so it conserves the number of ones. Run it twice and you get the starting arrangement back. It either swaps twice or leaves both targets in place twice. The gate is reversible, and its inverse is the same gate. Every output comes from exactly one input, so the gate is invertible.</p>
+      </details>
+      <details>
+        <summary>Play with physical BitCoins</summary>
+        <ol>
+          <li>Set three BitCoins in a row. Name their places Control, A, and B from left to right. Flip any coins to set up an experiment.</li>
+          <li>Look at Control. If it’s white, trade the coins in places A and B without turning them over. If it’s black, leave them in place. Leave Control alone either way.</li>
+          <li>Run the machine again or try another starting arrangement. Record each row in your future Creative Notebook.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>

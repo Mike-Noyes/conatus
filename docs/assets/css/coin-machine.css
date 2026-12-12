@@ -1,0 +1,277 @@
+.logic-workshop-page .bitcoins-intro h1 {
+  font-size: clamp(2rem, 6.5vw, 4.6rem);
+  overflow-wrap: break-word;
+}
+
+.coin-machine-page {
+  font-size: 1.0625rem;
+}
+
+.machine-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 42px);
+}
+
+.machine-layout h2,
+.machine-history h2,
+.machine-notes h2 {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.machine-layout h2 {
+  color: inherit;
+  font-size: 1.5rem;
+}
+
+#flip-help {
+  margin: 6px 0 14px;
+}
+
+.machine-coins {
+  display: grid;
+  --control-width: min(3.85em, 52cqi);
+  grid-template-columns: minmax(min(3.85em, 52%), 1fr) repeat(2, minmax(0, 1fr));
+  container-type: inline-size;
+  align-items: end;
+  gap: 6px;
+  text-align: center;
+}
+
+.machine-slot span {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.machine-slot .coin {
+  /* Match the two target slots when Control needs a wider label. */
+  width: min(100%, 88px, calc((100cqi - var(--control-width) - 12px) / 2));
+  margin-inline: auto;
+}
+
+.machine-slot .coin svg {
+  max-width: 100%;
+}
+
+.machine-actions {
+  margin-top: 14px;
+}
+
+.machine-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  border-color: #a9b4a8;
+}
+
+.machine-actions [aria-disabled="true"] {
+  color: #c8cbbf;
+  cursor: default;
+}
+
+#run-machine {
+  background: var(--paper);
+  color: var(--garden);
+  font-weight: 600;
+}
+
+#run-machine[aria-disabled="true"] {
+  background: #dce4d7;
+}
+
+#machine-status {
+  margin: 10px 0 0;
+  min-height: 1.65em;
+}
+
+.machine-diagram {
+  align-self: start;
+  margin: 0;
+  padding: clamp(10px, 2.2vw, 22px);
+  border: 1px solid #a9b4a8;
+  border-radius: 8px;
+  color: var(--garden);
+  background: #e5ebe0;
+}
+
+.machine-diagram p {
+  margin: 6px 0 12px;
+}
+
+.machine-route-labels,
+.machine-route-row {
+  display: grid;
+  grid-template-columns: minmax(3.1rem, 1fr) minmax(0, 2.5fr) minmax(3.1rem, 1fr);
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.machine-route-labels {
+  font-size: .8em;
+  border-bottom: 1px solid #a9b4a8;
+}
+
+.machine-route-labels span:last-child {
+  grid-column: 3;
+}
+
+.machine-route-row svg {
+  display: block;
+  width: 100%;
+}
+
+.machine-route-row > span {
+  font-size: .8em;
+}
+
+.machine-route-row div {
+  display: grid;
+  height: 100%;
+  align-content: space-between;
+  line-height: 1;
+}
+
+#target-paths {
+  height: 4.5rem;
+}
+
+.machine-route-row:last-child div {
+  padding-block: .2rem;
+}
+
+.machine-path {
+  fill: none;
+  stroke: #657467;
+  stroke-dasharray: 3 5;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.machine-path.is-active {
+  stroke: var(--garden);
+  stroke-dasharray: none;
+  stroke-width: 3;
+}
+
+.machine-history,
+.machine-notes {
+  margin: clamp(24px, 5vw, 42px) 0;
+}
+
+.machine-history h2 {
+  font-size: 1.75rem;
+}
+
+.machine-history p {
+  margin: 4px 0 12px;
+}
+
+#machine-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#machine-history li {
+  display: grid;
+  gap: 4px;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fbf9f3;
+}
+
+#machine-history [aria-current] {
+  border-color: var(--garden);
+  background: #e5ebe0;
+}
+
+.machine-mini-coins {
+  display: flex;
+  gap: 3px;
+}
+
+.machine-mini-coins .coin {
+  width: 22px;
+  min-height: 0;
+}
+
+.machine-notes details {
+  max-width: 66ch;
+  border-top: 1px solid var(--rule);
+}
+
+.machine-notes summary {
+  width: fit-content;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--garden);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+:is(.logic-workshop-page, .coin-machine-page) a:focus-visible {
+  outline-color: #886231;
+}
+
+.machine-notes summary:focus-visible,
+.machine-actions button:focus-visible {
+  outline: 3px solid #886231;
+  outline-offset: 3px;
+}
+
+.machine-actions button:focus-visible {
+  outline-color: #dfb67d;
+}
+
+@media (max-width: 760px) {
+  .machine-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .machine-play h2,
+  .machine-diagram h2 {
+    color: CanvasText;
+  }
+
+  #run-machine {
+    color: ButtonText;
+  }
+
+  .machine-actions [aria-disabled="true"],
+  #run-machine[aria-disabled="true"] {
+    color: GrayText;
+  }
+
+  .coin-machine-page .coin-face {
+    stroke: CanvasText;
+  }
+
+  .machine-path {
+    stroke: GrayText;
+  }
+
+  .machine-path.is-active {
+    stroke: CanvasText;
+  }
+
+  #machine-history [aria-current] {
+    border: 2px solid Highlight;
+    padding: 5px 9px 7px;
+  }
+
+  .logic-workshop-page a:focus-visible,
+  .coin-machine-page :is(a, button, summary):focus-visible {
+    outline-color: Highlight;
+  }
+}
