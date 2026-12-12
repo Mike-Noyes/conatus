@@ -1,3 +1,5 @@
+import { createCoin, showCoin } from "./coin.js";
+
 (() => {
   const byteMask = 0xff;
   const placeValues = [128, 64, 32, 16, 8, 4, 2, 1];
@@ -21,16 +23,7 @@
 
   const coins = document.getElementById("coins");
   const buttons = placeValues.map((place, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "coin";
-    button.setAttribute("aria-label", `Coin ${index + 1}, place value ${place}`);
-    button.innerHTML = `
-      <svg viewBox="0 0 88 88" aria-hidden="true" focusable="false">
-        <circle class="coin-face" cx="44" cy="44" r="42.5" />
-        <circle class="coin-ring" cx="44" cy="44" r="20" />
-        <path class="coin-stroke" d="M44 21V67" />
-      </svg>`;
+    const button = createCoin(`Coin ${index + 1}, place value ${place}`);
     button.addEventListener("click", () => update(byte ^ place));
     const weight = document.createElement("span");
     weight.className = "coin-weight";
@@ -55,7 +48,7 @@
     const character = byte === 32 ? "Space" : byte >= 33 && byte <= 126 ? String.fromCharCode(byte) : "";
 
     buttons.forEach((button, index) => {
-      button.setAttribute("aria-pressed", digits[index] === "1");
+      showCoin(button, digits[index] === "1");
     });
     binary.textContent = digits;
     decimal.textContent = byte;
