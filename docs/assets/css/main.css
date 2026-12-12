@@ -145,15 +145,15 @@
   stroke-width: 6;
 }
 
-.coin[aria-pressed="true"] .coin-face {
+.coin:is([aria-pressed="true"], .coin-one) .coin-face {
   fill: white;
 }
 
-.coin[aria-pressed="true"] .coin-ring {
+.coin:is([aria-pressed="true"], .coin-one) .coin-ring {
   display: none;
 }
 
-.coin[aria-pressed="true"] .coin-stroke {
+.coin:is([aria-pressed="true"], .coin-one) .coin-stroke {
   display: initial;
 }
 

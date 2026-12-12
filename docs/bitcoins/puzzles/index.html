@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eight Worlds | Conatus Creatives</title><link rel="stylesheet" href="../../assets/css/main.css"><header><a href="../../index.html">CONATUS CREATIVES</a><nav aria-label="Main"><a href="../../index.html">Home</a> <a href="../../curiosities/">Curiosities</a> <a href="../../gardens/">Gardens</a> <a href="../../print-and-play/">Print & Play</a></nav></header><main><p><a href="../">← Back to BitCoins</a></p><h1>The Eight Worlds Challenge</h1><p>Visit all eight arrangements of three coins and return to 000 in exactly eight moves. Flip only one coin at a time.</p><div class="controls" id="three"></div><p id="status" aria-live="polite"></p><p id="trail"></p><button id="undo">Undo</button> <button id="restart">Start again</button></main><footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer><script src="../../assets/js/gray.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eight Worlds | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/eight-worlds.css">
+  <script type="module" src="../../assets/js/gray.js"></script>
+</head>
+<body class="eight-worlds-page">
+  <header>
+    <a href="../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../curiosities/">Curiosities</a>
+      <a href="../../gardens/">Gardens</a>
+      <a href="../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="eight-worlds-intro">
+      <a href="../">← Back to BitCoins</a>
+      <h1>The Eight Worlds Challenge</h1>
+      <p>Visit all eight arrangements and return to the start. Can you do it in exactly eight flips?</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to play with the coins.</p></noscript>
+    <div id="eight-worlds" hidden>
+      <div class="challenge-layout">
+        <section class="playground challenge-play" aria-labelledby="play-title">
+          <div class="playground-heading">
+            <div>
+              <h2 id="play-title">Flip a BitCoin</h2>
+              <p>Choose any one of the three coins.</p>
+            </div>
+          </div>
+          <div class="byte-tray">
+            <div id="three" class="challenge-coins" role="group" aria-label="Three BitCoins, zero when off and one when on"></div>
+            <dl class="readouts challenge-counts">
+              <div><dt>Worlds visited</dt><dd id="world-count"></dd></div>
+              <div><dt>Flips</dt><dd id="flip-count"></dd></div>
+            </dl>
+          </div>
+          <p id="result" class="challenge-result" hidden></p>
+          <p id="status" class="byte-status" role="status"></p>
+          <div class="controls challenge-actions">
+            <button type="button" id="undo" disabled>Undo</button>
+            <button type="button" id="restart">Restart</button>
+          </div>
+        </section>
+
+        <section class="challenge-worlds" aria-labelledby="worlds-title">
+          <h2 id="worlds-title">The eight worlds</h2>
+          <ul id="worlds" class="challenge-world-list" role="list"></ul>
+        </section>
+      </div>
+
+      <details class="challenge-geometry">
+        <summary>Reveal the cube</summary>
+        <div class="challenge-cube-layout">
+          <svg id="cube" viewBox="0 -36 360 330" role="img" aria-labelledby="cube-title cube-description">
+            <title id="cube-title">The eight worlds as a cube</title>
+            <desc id="cube-description">Each vertex represents a world. Filled dots are visited, a double ring marks the current world, and the solid thick line traces the flips. The move order follows the cube.</desc>
+            <g id="cube-edges" aria-hidden="true"></g>
+            <polyline id="cube-path" aria-hidden="true"></polyline>
+            <g id="cube-vertices" aria-hidden="true"></g>
+          </svg>
+          <div class="challenge-path">
+            <p>Each arrangement is a corner of the cube. A flip changes one bit and follows one edge. An ordering of all eight worlds with one bit changing at each step is called a Gray code. When the last world also connects to the first, it forms a cyclic Gray code.</p>
+            <h3 id="path-title">Your path</h3>
+            <ol id="trail" aria-labelledby="path-title" role="list"></ol>
+          </div>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>

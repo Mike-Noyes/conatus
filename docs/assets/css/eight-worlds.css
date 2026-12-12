@@ -1,0 +1,311 @@
+.eight-worlds-page {
+  font-size: 1.0625rem;
+  overflow-wrap: break-word;
+}
+
+.eight-worlds-page header > a,
+.eight-worlds-page nav a,
+.eight-worlds-page footer a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.eight-worlds-intro {
+  margin-bottom: 24px;
+}
+
+.eight-worlds-intro h1 {
+  font-size: clamp(2.15rem, calc(1.5rem + 3.5vw), 4.6rem);
+}
+
+.eight-worlds-intro p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.challenge-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.challenge-play {
+  flex: 4 1 20rem;
+  min-width: 0;
+}
+
+.challenge-play h2,
+.challenge-worlds h2 {
+  font-size: 1.75rem;
+}
+
+.challenge-coins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 20px);
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.challenge-coins .coin svg {
+  max-width: 104px;
+}
+
+.challenge-coins .coin:hover svg {
+  filter: drop-shadow(0 2px 3px #263d3260);
+}
+
+.challenge-counts {
+  --readout-width: 6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--readout-width)), 1fr));
+  text-align: center;
+}
+
+.challenge-actions {
+  margin-top: 16px;
+}
+
+.challenge-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  border-color: #a9b4a8;
+}
+
+.challenge-actions button:hover:enabled {
+  background: #e5ebe0;
+  color: var(--garden);
+}
+
+.challenge-actions button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.challenge-result {
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+
+.challenge-worlds {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  flex: 5 1 26rem;
+  min-width: 0;
+  padding: clamp(10px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fbf9f3;
+  container-type: inline-size;
+}
+
+.challenge-worlds h2 {
+  margin: 0 0 18px;
+}
+
+.challenge-world-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 24rem) {
+  .challenge-world-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.challenge-world-list li {
+  display: grid;
+  align-content: center;
+  padding: 12px 5px;
+  border: 1px dashed #8b948a;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.challenge-world-list [data-state="visited"],
+.challenge-world-list [data-state="current"] {
+  border-style: solid;
+  background: #e5ebe0;
+}
+
+.challenge-world-list [data-state="current"] {
+  border-color: var(--garden);
+  box-shadow: inset 0 0 0 2px var(--garden);
+  font-weight: 700;
+}
+
+.challenge-mini-coins {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.challenge-mini-coins .coin {
+  width: min(32px, 28%);
+  min-height: 0;
+}
+
+.challenge-world-label {
+  display: block;
+  margin-top: 6px;
+  font-size: .75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.challenge-geometry {
+  margin-top: 16px;
+  padding-inline: clamp(10px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.challenge-geometry summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--garden);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.challenge-geometry summary:focus-visible {
+  outline: 3px solid #886231;
+  outline-offset: 2px;
+}
+
+.challenge-cube-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 0 0 20px;
+}
+
+#cube {
+  flex: 1 1 20rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 440px;
+  color: var(--garden);
+}
+
+#cube-edges {
+  stroke: #69756a;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+#cube-path {
+  fill: none;
+  stroke: #386879;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cube-dot, .cube-current-ring {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.is-visited .cube-dot {
+  fill: currentColor;
+}
+
+.cube-current-ring {
+  visibility: hidden;
+}
+
+.is-current .cube-current-ring {
+  visibility: visible;
+}
+
+.cube-label {
+  fill: currentColor;
+  stroke: var(--paper);
+  stroke-width: 3;
+  paint-order: stroke;
+  font: .9375rem ui-monospace, monospace;
+  text-anchor: middle;
+}
+
+.cube-label-below {
+  /* Give the text room to grow upward from its baseline. */
+  transform: translateY(calc(20px + 1em));
+}
+
+.challenge-path {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.challenge-path p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.challenge-path h3 {
+  font-size: 1.25rem;
+  margin: 12px 0 4px;
+}
+
+#trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: .875rem/1.5 ui-monospace, monospace;
+}
+
+#trail li + li::before {
+  content: "→ " / "";
+}
+
+@media (forced-colors: active) {
+  .challenge-play {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .challenge-actions button {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .challenge-actions button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  #cube {
+    color: CanvasText;
+  }
+
+  .is-visited .cube-dot {
+    fill: CanvasText;
+  }
+
+  .cube-dot, .cube-current-ring {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  #cube-edges, #cube-path {
+    stroke: CanvasText;
+  }
+
+  .cube-label {
+    stroke: Canvas;
+  }
+}
