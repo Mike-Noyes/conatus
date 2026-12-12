@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Messages | Conatus Creatives</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/secret-messages.css">
+  <script type="module" src="../../assets/js/secret-messages.js"></script>
+</head>
+<body class="secret-messages-page">
+  <header>
+    <a href="../../index.html">CONATUS CREATIVES</a>
+    <nav aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../curiosities/">Curiosities</a>
+      <a href="../../gardens/">Gardens</a>
+      <a href="../../print-and-play/">Print &amp; Play</a>
+    </nav>
+  </header>
+  <main class="bitcoins-page">
+    <div class="bitcoins-intro">
+      <a href="../">← Back to BitCoins</a>
+      <h1>Secret Messages</h1>
+      <p>Make a letter with eight coins. Make a message and pass it to a friend.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to make and read messages with the coins.</p></noscript>
+
+    <div id="secret-activities" hidden>
+      <nav class="secret-jumps" aria-label="Secret Messages activities">
+        <a href="#letter-machine">The Letter Machine</a>
+        <a href="#write-a-message">Write a Secret Message</a>
+        <a href="#crack-the-code">Crack the Code</a>
+      </nav>
+
+      <section class="playground secret-machine" id="letter-machine" aria-labelledby="machine-title">
+        <div class="playground-heading">
+          <div>
+            <h2 id="machine-title">The Letter Machine</h2>
+            <p>Flip a coin or pick a letter and see how it lands.</p>
+          </div>
+        </div>
+        <div class="secret-machine-layout">
+          <div class="byte-tray">
+            <div id="letter-coins" class="coins" role="group" aria-label="Eight coins, highest place value first"></div>
+            <dl class="readouts secret-readouts">
+              <div><dt>Binary</dt><dd id="letter-binary"></dd></div>
+              <div><dt>Decimal</dt><dd id="letter-decimal"></dd></div>
+              <div><dt>ASCII</dt><dd id="letter-ascii"></dd></div>
+            </dl>
+            <p id="letter-status" class="byte-status" role="status"></p>
+          </div>
+          <div class="secret-machine-tools">
+            <div class="secret-field">
+              <label for="letter-picker">Pick a letter</label>
+              <select id="letter-picker">
+                <option value="" disabled>Choose A–Z or a–z</option>
+                <optgroup label="Uppercase" id="uppercase-letters"></optgroup>
+                <optgroup label="Lowercase" id="lowercase-letters"></optgroup>
+              </select>
+            </div>
+            <div class="controls" role="group" aria-label="Change the byte by one">
+              <button type="button" id="letter-decrement" aria-label="−1, subtract one">−1</button>
+              <button type="button" id="letter-increment" aria-label="+1, add one">+1</button>
+            </div>
+            <details class="byte-help">
+              <summary>A one-flip discovery</summary>
+              <p>Choose A and flip the coin marked 32. What happens if you try another letter?</p>
+              <p>In ASCII, each lowercase letter is 32 above its uppercase partner. Flipping that coin changes an ASCII letter’s case. Other ASCII characters have their own patterns.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="secret-section" id="write-a-message" aria-labelledby="write-title">
+        <h2 id="write-title">Write a Secret Message</h2>
+        <p>Try a greeting, a nickname, or a clue. Give someone the coin rows and see what they read.</p>
+        <div class="secret-compose">
+          <div class="secret-tools">
+            <div class="secret-field">
+              <label for="message-text">Your message</label>
+              <p id="message-guide" class="secret-help">Use ASCII letters, digits, spaces, and punctuation.</p>
+              <textarea id="message-text" rows="3" spellcheck="false" aria-describedby="message-guide message-error">Hi!</textarea>
+              <p id="message-error" class="secret-feedback" role="status"></p>
+            </div>
+            <div class="secret-toggles" role="group" aria-label="Show beside the coins">
+              <label><input id="show-characters" type="checkbox" checked> Characters</label>
+              <label><input id="show-decimals" type="checkbox" checked> Decimal codes</label>
+            </div>
+            <div class="controls">
+              <button type="button" id="copy-binary" class="secret-primary">Copy binary</button>
+            </div>
+            <p id="copy-status" class="secret-feedback" role="status"></p>
+            <div class="secret-field" id="copy-fallback" hidden>
+              <label for="copy-text">Binary to copy manually</label>
+              <textarea id="copy-text" rows="3" readonly></textarea>
+            </div>
+          </div>
+          <div class="secret-sheet">
+            <h3>Coin message</h3>
+            <p id="message-empty" class="secret-help" hidden>Enter a message to make a row for each character.</p>
+            <ol id="message-coins" class="secret-rows" role="list"></ol>
+          </div>
+        </div>
+        <p class="secret-notebook">When the Creative Notebook is ready, use its rows of eight circles to record a message for a friend.</p>
+
+        <details class="secret-disclosure" id="decode-message">
+          <summary>Decode a binary message</summary>
+          <form id="decode-form" class="secret-tools">
+            <div class="secret-field">
+              <label for="binary-message">Binary message</label>
+              <p id="binary-guide" class="secret-help">Enter eight bits per character. Separate groups with spaces or new lines.</p>
+              <textarea id="binary-message" rows="3" placeholder="01001000 01101001 00100001" spellcheck="false" aria-describedby="binary-guide decode-status"></textarea>
+            </div>
+            <div class="controls"><button type="submit" class="secret-primary">Decode</button></div>
+            <p id="decode-status" class="secret-feedback" role="status"></p>
+            <div class="secret-field" id="decoded-message" hidden>
+              <label for="decoded-text">Decoded message</label>
+              <textarea id="decoded-text" rows="2" readonly></textarea>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="secret-section" id="crack-the-code" aria-labelledby="crack-title">
+        <h2 id="crack-title">Crack the Code</h2>
+        <p>A word is hiding in these coins. Read the rows from top to bottom.</p>
+        <div class="secret-challenge">
+          <div class="secret-sheet">
+            <h3>Unknown word</h3>
+            <ol id="challenge-coins" class="secret-rows" aria-label="Encoded word" role="list"></ol>
+          </div>
+          <div class="secret-tools">
+            <form id="guess-form" class="secret-tools">
+              <div class="secret-field">
+                <label for="word-guess">Your guess</label>
+                <input id="word-guess" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="guess-feedback">
+              </div>
+              <div class="controls">
+                <button type="submit" class="secret-primary">Check guess</button>
+                <button type="button" id="word-hint">Get a hint</button>
+                <button type="button" id="next-word">Another word</button>
+              </div>
+              <p id="guess-feedback" class="secret-feedback" role="status"></p>
+            </form>
+            <p id="hint-feedback" class="secret-feedback" role="status"></p>
+          </div>
+        </div>
+
+        <details class="secret-disclosure">
+          <summary>ASCII reference table</summary>
+          <table class="secret-reference">
+            <caption>Printable ASCII</caption>
+            <thead>
+              <tr><th scope="col">Character</th><th scope="col">Decimal</th><th scope="col">Binary</th></tr>
+            </thead>
+            <tbody id="ascii-reference"></tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>Conatus Creatives · Physical Technology · Winter 2026 · <a href="https://mike-noyes.github.io/index.html">Personal homepage</a></footer>
+</body>
+</html>

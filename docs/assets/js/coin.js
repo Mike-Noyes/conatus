@@ -1,4 +1,4 @@
-// Both BitCoins activities use the same two coin faces.
+// BitCoins activities share two coin faces.
 const coinFaces = `
   <svg viewBox="0 0 88 88" aria-hidden="true" focusable="false">
     <circle class="coin-face" cx="44" cy="44" r="42.5" />
