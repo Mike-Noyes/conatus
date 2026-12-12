@@ -147,8 +147,10 @@ function setupComposer() {
       const character = document.createElement("span");
       character.textContent = characterLabel(value);
       const decimal = document.createElement("span");
-      decimal.textContent = value;
-      decimal.setAttribute("aria-label", `Decimal ${value}`);
+      const decimalLabel = document.createElement("span");
+      decimalLabel.className = "secret-visually-hidden";
+      decimalLabel.textContent = "Decimal ";
+      decimal.append(decimalLabel, String(value));
       details.append(character, decimal);
       row.append(details);
       rowDetails.push({ details, character, decimal });
@@ -259,7 +261,7 @@ function setupChallenge() {
     if (!answer) {
       feedback.textContent = "Enter a word to check your guess.";
     } else {
-      feedback.textContent = answer.toUpperCase() === challenges[round][0] ?
+      feedback.textContent = /^[A-Za-z]+$/.test(answer) && answer.toUpperCase() === challenges[round][0] ?
         "You cracked it!" : "Try again. Each row stands for one letter.";
     }
   });
