@@ -358,3 +358,46 @@ body { overflow-wrap: anywhere; }
   padding-inline: 1rem;
   border-radius: 4px;
 }
+
+/* Games and Paper Technology */
+.game-guide {
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+}
+.game-guide h1 { font-size: clamp(2rem, 6vw, 4.6rem); }
+.game-guide .tile :is(h2, h3) { font-size: 1.5rem; margin: .45em 0; }
+.game-guide p { max-width: 65ch; }
+.game-guide .tile p a { font: inherit; }
+.game-guide .grid { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.game-guide :target { border-top: 3px solid #ad864b; }
+
+/* Each strip counts one byte, four black rings and four white strokes. */
+.game-bytes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+.game-bytes span {
+  width: min(10rem, 100%);
+  aspect-ratio: 160 / 18;
+  background: url("../brand/game-byte.svg") center / contain no-repeat;
+}
+.game-bytes + h2 { margin-top: .55em; }
+
+.game-guide a.game-play {
+  display: inline-block;
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  color: var(--paper);
+  background: var(--garden);
+}
+.game-spoiler summary {
+  cursor: pointer;
+  color: var(--garden);
+  padding-block: .5rem;
+}
+.game-spoiler summary:focus-visible {
+  outline: 3px solid #ad864b;
+  outline-offset: 4px;
+}

@@ -1,0 +1,3 @@
+# Preserve signed PDFs byte for byte across checkouts.
+docs/bitcoins/games/**/*.pdf binary
+docs/bitcoins/physical-toolkit/*.pdf binary

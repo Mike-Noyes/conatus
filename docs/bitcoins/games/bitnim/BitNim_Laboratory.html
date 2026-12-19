@@ -1,0 +1,1604 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>BitNim Laboratory</title><style>body{font:17px system-ui;color:#202b30;background:#f6f8f5;max-width:850px;margin:40px auto;padding:20px}button,select{font:inherit;padding:10px;margin:5px;border:1px solid #9eafad;border-radius:8px;background:white}button.coin{width:55px;height:55px;border-radius:50%;font-weight:bold}button.sel{outline:4px solid #087f76}h1{font-size:42px}#board{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:30px 0}small{color:#087f76} .sep{width:2px;height:65px;background:#087f76;margin:0 8px}.layout{display:flex!important;gap:8px;align-items:center;justify-content:center}.layout.grouped{flex-direction:column}.tier{display:flex;gap:8px;justify-content:center}.slot{display:flex;flex-direction:column;align-items:center}.layout.orbit{position:relative;width:min(100%,520px);aspect-ratio:1;margin:auto!important}.orbit .slot{position:absolute;transform:translate(-50%,-50%)}.linear{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start}.slot button:disabled{opacity:1}
+body{overflow-wrap:anywhere}
+nav{margin-bottom:1em;font-size:1rem}
+nav a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:6px}
+button,select{box-sizing:border-box;max-width:calc(100% - 10px);white-space:normal}
+#board button{max-width:100%}
+:focus-visible,#board button:focus-visible{outline:3px solid #943600;outline-offset:2px;box-shadow:0 0 0 2px white;position:relative;z-index:2}
+svg [role=button]:focus-visible{outline:3px solid #943600;outline-offset:-2px}
+@media(forced-colors:active){:focus-visible,#board button:focus-visible,svg [role=button]:focus-visible{outline-color:Highlight}}
+@media(max-width:420px){body{padding:10px;margin:8px auto}h1{font-size:clamp(1.35rem,8vw,2rem)}}
+
+.tier{max-width:100%;flex-wrap:wrap}
+.layout.linear{padding:6px;max-width:100%;box-sizing:border-box}
+.slot{flex:none}
+@media(max-width:600px){
+ .tier{gap:3px}
+ .slot button.coin{width:clamp(28px,10vw,48px);height:auto;aspect-ratio:1;margin:2px;padding:0;max-width:100%}
+ .orbit .slot button.coin{width:clamp(19px,8vw,46px);font-size:14px}
+ .orbit small{font-size:11px}
+}
+@media(max-width:340px){
+ .layout.orbit{min-width:300px}
+ #board:has(.orbit),.orbit-wrap{overflow:auto}
+}
+</style>
+<nav aria-label="Game navigation"><a href="../">← Back to Games</a> · Prototype edition</nav>
+<small>CONATUS CREATIVES / BITCOINS</small><h1>BitNim Laboratory</h1><select aria-label="Game" id="mode"></select><select aria-label="Number of coins" id="size"><option>8</option><option>16</option></select><label><input type=checkbox id=mis> Misere</label><button onclick="reset()">New game</button><br><select aria-label="Challenge" id="puzzle"><option value="">Two-player / explore</option></select><button onclick="load()">Load puzzle</button><p id="rule"></p><h2 id="status"></h2><div class="orbit-wrap"><div id="board"></div><div id="target"></div></div><button onclick="commit()">Confirm move</button><button onclick="sel=[];draw()">Clear</button><button onclick="hint()">Hint / analyze</button><button onclick="undo()">Undo</button><p role="status" id="info"></p><script>const puzzles=[
+  {
+    "id": "BN-01",
+    "level": 1,
+    "mode": "classic",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        6
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-02",
+    "level": 1,
+    "mode": "lives",
+    "start": [
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1
+    ],
+    "target": [
+      2,
+      2,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        2,
+        3
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-03",
+    "level": 1,
+    "mode": "take",
+    "start": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "target": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        6
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-04",
+    "level": 1,
+    "mode": "kayles",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-05",
+    "level": 1,
+    "mode": "domino",
+    "start": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2
+    ],
+    "target": [
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      2
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        2,
+        3
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-06",
+    "level": 1,
+    "mode": "orbit",
+    "start": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "target": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        7
+      ]
+    ],
+    "minimum": 1
+  },
+  {
+    "id": "BN-07",
+    "level": 2,
+    "mode": "classic",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        2
+      ],
+      [
+        4,
+        5,
+        7
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-08",
+    "level": 2,
+    "mode": "lives",
+    "start": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        2,
+        3
+      ],
+      [
+        7
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-09",
+    "level": 2,
+    "mode": "take",
+    "start": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "target": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-10",
+    "level": 2,
+    "mode": "kayles",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-11",
+    "level": 2,
+    "mode": "domino",
+    "start": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "target": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-12",
+    "level": 2,
+    "mode": "orbit",
+    "start": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        7
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "BN-13",
+    "level": 3,
+    "mode": "classic",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-14",
+    "level": 3,
+    "mode": "lives",
+    "start": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "target": [
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        1
+      ],
+      [
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-15",
+    "level": 3,
+    "mode": "take",
+    "start": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "target": [
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      0,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        3
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        6
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-16",
+    "level": 3,
+    "mode": "kayles",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-17",
+    "level": 3,
+    "mode": "domino",
+    "start": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        7
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-18",
+    "level": 3,
+    "mode": "orbit",
+    "start": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2
+    ],
+    "target": [
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-19",
+    "level": 4,
+    "mode": "classic",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-20",
+    "level": 4,
+    "mode": "lives",
+    "start": [
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "target": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        5
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-21",
+    "level": 4,
+    "mode": "take",
+    "start": [
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "target": [
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      2,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        5,
+        7
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-22",
+    "level": 4,
+    "mode": "kayles",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-23",
+    "level": 4,
+    "mode": "domino",
+    "start": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "target": [
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-24",
+    "level": 4,
+    "mode": "orbit",
+    "start": [
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      1,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        7
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-25",
+    "level": 5,
+    "mode": "classic",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6,
+        7
+      ]
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "BN-26",
+    "level": 5,
+    "mode": "lives",
+    "start": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        6
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "minimum": 5
+  },
+  {
+    "id": "BN-27",
+    "level": 5,
+    "mode": "take",
+    "start": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "target": [
+      1,
+      0,
+      1,
+      2,
+      0,
+      2,
+      1,
+      0
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "minimum": 5
+  },
+  {
+    "id": "BN-28",
+    "level": 5,
+    "mode": "kayles",
+    "start": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "target": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "BN-29",
+    "level": 5,
+    "mode": "domino",
+    "start": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      2
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        5
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "minimum": 5
+  },
+  {
+    "id": "BN-30",
+    "level": 5,
+    "mode": "orbit",
+    "start": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "target": [
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "solution": [
+      [
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "minimum": 5
+  }
+];const modes=['classic','lives','take','kayles','domino','orbit'], names=['Classic Nim','Two Lives','Flip or Take','BitKayles','Domino Flip','BitNim Orbit'], rules=['Remove any subset from one group.','Advance any subset in one group.','Advance same-color coins in one group.','Remove one or two adjacent coins.','Advance one or two adjacent coins.','Advance one or two adjacent coins; ends are neighbors.'];const $=id=>document.getElementById(id);modes.forEach((m,i)=>$('mode').add(new Option(names[i],m)));puzzles.forEach((p,i)=>$('puzzle').add(new Option(p.id+' / '+p.mode,i)));let s,g,m,sel=[],turn=1,done=false,target=null,history=[],count=0;function reset(){m=$('mode').value;let n=+$('size').value;s=Array(n).fill(['classic','kayles'].includes(m)?1:2);g=(n===8?[1,3,4]:[1,3,5,7]).map((k,i,a)=>Array.from({length:k},(_,j)=>a.slice(0,i).reduce((x,y)=>x+y,0)+j));target=null;turn=1;done=false;sel=[];history=[];count=0;draw()}function load(){if($('puzzle').value===''){reset();return}let p=puzzles[+$('puzzle').value];$('mode').value=p.mode;$('size').value=8;reset();s=p.start.slice();g=p.groups;target=p.target;draw()}function legal(a){if(!a.length||a.some(i=>!s[i]))return false;if(['kayles','domino','orbit'].includes(m))return a.length===1||a.length===2&&(Math.abs(a[0]-a[1])===1||m==='orbit'&&Math.abs(a[0]-a[1])===s.length-1);return g.some(b=>a.every(i=>b.includes(i)))&&(m!=='take'||a.every(i=>s[i]===s[a[0]]))}function apply(b,a){return b.map((v,i)=>a.includes(i)?(['classic','kayles'].includes(m)?0:v-1):v)}function draw(){ $('rule').textContent=rules[modes.indexOf(m)];$('status').textContent=done?'Finished':target?'Puzzle / '+count+' moves':'Player '+turn; renderBoard($('board'),s,true);$('target').innerHTML='';if(target){let h=document.createElement('h3');h.textContent='Target';$('target').append(h);let d=document.createElement('div');$('target').append(d);renderBoard(d,target,false)}}function renderBoard(root,values,interactive){root.innerHTML='';root.className='layout '+(m==='orbit'?'orbit':modes.indexOf(m)<3?'grouped':'linear');function coin(i,parent){let v=values[i],b=document.createElement('button');b.className='coin '+(interactive&&sel.includes(i)?'sel':'');b.style.background=v===1?'#202b30':v===2?'white':'transparent';b.style.color=v===1?'white':'#202b30';b.textContent=v===2?'1':v===1?'0':'·';b.title='Position '+(i+1);let wrap=document.createElement('div');wrap.className='slot';wrap.append(b);let label=document.createElement('small');label.textContent=i+1;wrap.append(label);parent.append(wrap);if(m==='orbit'){let a=2*Math.PI*i/values.length;wrap.style.left=(50+40*Math.sin(a))+'%';wrap.style.top=(50-40*Math.cos(a))+'%'}b.disabled=!interactive;b.dataset.index=i;
+b.setAttribute('aria-label','Position '+(i+1)+', '+['empty','black','white'][v]);
+if(interactive)b.setAttribute('aria-pressed',String(sel.includes(i)));b.onclick=()=>{if(done)return;let a=sel.includes(i)?sel.filter(j=>j!==i):[...sel,i];if(!a.length||legal(a)){sel=a;draw();$('board').querySelector('[data-index="'+i+'"]').focus()}}}if(modes.indexOf(m)<3){g.forEach(group=>{let row=document.createElement('div');row.className='tier';root.append(row);group.forEach(i=>coin(i,row))})}else values.forEach((_,i)=>coin(i,root))}function commit(){if(done||!legal(sel))return;history.push([s.slice(),turn,count]);s=apply(s,sel);sel=[];count++;if(target){done=s.join()==target.join();$('info').textContent=done?'Solved!':s.some((v,i)=>v<target[i])?'Target no longer reachable. Undo or reload.':''}else if(s.every(v=>!v)){done=true;$('info').textContent='Player '+($('mis').checked?3-turn:turn)+' wins!'}else turn=3-turn;draw()}function undo(){if(!history.length)return;[s,turn,count]=history.pop();done=false;sel=[];$('info').textContent='';draw()}function options(b){let old=s;s=b;let a=[];if(modes.indexOf(m)<3){for(let group of g)for(let mask=1;mask<2**group.length;mask++){let x=group.filter((_,i)=>mask>>i&1);if(legal(x))a.push(x)}}else for(let i=0;i<b.length;i++){if(legal([i]))a.push([i]);for(let j=i+1;j<b.length;j++)if(legal([i,j]))a.push([i,j])}s=old;return a}function hint(){if(!target){$('info').textContent=options(s).length+' legal moves; '+s.reduce((a,b)=>a+b,0)+' remaining lives.';return}let q=[[s,[]]],seen=new Set([s.join()]);for(let k=0;k<q.length;k++){let [b,path]=q[k];if(b.join()===target.join()){$('info').textContent=path.length?'Shortest continuation: '+path.length+' moves. Select '+path[0].map(i=>i+1).join(', '):'Already solved';return}for(let a of options(b)){let c=apply(b,a),key=c.join();if(!seen.has(key)&&c.every((v,i)=>v>=target[i])){seen.add(key);q.push([c,[...path,a]])}}}$('info').textContent='No solution from here.'}reset();</script></html>

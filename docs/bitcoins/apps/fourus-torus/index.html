@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourus-Torus</title>
+<style>body{background:#f4f1e8;color:#263d32;font:17px system-ui;max-width:650px;margin:auto;padding:24px}
+h1{font:42px Georgia}
+button,select{font:inherit;padding:8px;border:1px solid #263d32;background:#fbf9f3;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #733604;outline-offset:1px;position:relative;z-index:1}
+#board{display:grid;gap:2px;max-width:440px;margin:auto}
+.cell{aspect-ratio:1;padding:5px;min-width:0;background:#e4ece8}
+.coin{display:grid;place-items:center;border-radius:50%;width:80%;height:80%;margin:auto;font-size:clamp(20px,6vw,40px);border:1px solid #242625}
+.black{background:#171717;color:white}
+.white{background:white;color:#171717}
+.win{outline:3px solid #05635b;outline-offset:-4px}
+.edge{text-align:center;color:#05635b;font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+p{line-height:1.5}
+select{max-width:100%}
+label{min-width:0}
+body{overflow-wrap:anywhere}
+.cell.win:focus-visible{box-shadow:inset 0 0 0 4px #05635b}
+@media(max-width:400px){body{padding:12px}
+h1{font-size:32px}
+.cell{padding:1px}
+}
+
+body{overflow-wrap:anywhere}
+nav{margin-bottom:1em;font-size:1rem}
+nav a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:6px}
+button,select{box-sizing:border-box;max-width:calc(100% - 10px);white-space:normal}
+#board button{max-width:100%}
+:focus-visible,#board button:focus-visible{outline:3px solid #943600;outline-offset:2px;box-shadow:0 0 0 2px white;position:relative;z-index:2}
+svg [role=button]:focus-visible{outline:3px solid #943600;outline-offset:-2px}
+@media(forced-colors:active){:focus-visible,#board button:focus-visible,svg [role=button]:focus-visible{outline-color:Highlight}}
+@media(max-width:420px){body{padding:10px;margin:8px auto}h1{font-size:clamp(1.35rem,8vw,2rem)}}
+</style>
+<nav aria-label="Game navigation"><a href="../../games/">← Back to Games</a> · Prototype edition</nav>
+
+<header>CONATUS CREATIVES / TOPOLOGICAL WORLDS</header>
+<h1>Fourus-Torus</h1>
+<p id="intro">
+</p>
+<div class="controls">
+<label>World <select id="mode">
+<option value="4,4,1">Fourus-Torus</option>
+<option value="4,4,0">Plane / connect four</option>
+<option value="4,3,1">Torus / connect three</option>
+<option value="3,3,1">Torus tic-tac-toe</option>
+</select>
+</label>
+<button id="reset">New game</button>
+<button id="undo">Undo</button>
+</div>
+<p id="status" role="status" aria-atomic="true">
+</p>
+<div class="edge" id="top">
+</div>
+<div id="board" aria-label="Playing board">
+</div>
+<div class="edge" id="bottom">
+</div>
+<p id="hint">
+</p>
+<script src="engine.js">
+</script><script>
+const $ = id => document.getElementById(id);
+let n, k, wrap, lines, board, turn, historyMoves;
+const coordinate = i => `Row ${Math.floor(i/n)+1}, column ${i%n+1}`;
+
+function reset() {
+  [n,k,wrap] = $('mode').value.split(',').map(Number);
+  lines = Fourus.lines(n,k,wrap);
+  board = Array(n*n).fill(null);
+  turn = 1;
+  historyMoves = [];
+  $('intro').textContent = `White starts. Alternate placing chips in vacant cells. Connect ${k===3?'three':'four'} in a row, column or diagonal. ` +
+    (wrap ? 'Opposite edges meet without twisting. Ordinary and wrapped diagonals in both directions count.' :
+            'Lines stop at the edges of the plane.');
+  $('top').textContent = wrap ? '→  Top joins bottom  →' : '';
+  $('bottom').textContent = wrap ? '→  Left joins right without twisting  →' : '';
+  $('hint').textContent = 'Stop at the first win. ' + (n===3 ?
+    'After eight winless placements the vacancy counts as White. All 54 such positions become White wins.' :
+    'A full board without a winner is a draw.');
+  $('board').style.gridTemplateColumns = `repeat(${n}, minmax(0,1fr))`;
+  const cells = board.map((_,i) => {
+    const cell = document.createElement('button');
+    cell.onclick = () => play(i);
+    return cell;
+  });
+  $('board').replaceChildren(...cells);
+  render();
+}
+
+function play(i) {
+  if (board[i] !== null || Fourus.outcome(board,lines)) return;
+  historyMoves.push({board: board.slice(), turn, i});
+  board[i] = turn;
+  turn = 1-turn;
+  let message = '';
+  if (n===3 && historyMoves.length===8 && !Fourus.outcome(board,lines)) {
+    const vacant = board.indexOf(null);
+    board[vacant] = 1;
+    message = 'Automatic ninth placement for White at ' + coordinate(vacant) + '. ';
+  }
+  render(message);
+  $('board').children[i].focus();
+}
+
+function render(message='') {
+  const outcome = Fourus.outcome(board,lines);
+  board.forEach((v,i) => {
+    const cell = $('board').children[i];
+    const winning = outcome?.line?.includes(i);
+    cell.className = winning ? 'cell win' : 'cell';
+    cell.setAttribute('aria-label', coordinate(i) + ', ' +
+      (v===null?'empty':v?'white':'black') + (winning?', winning line':''));
+    // Keep the last move focusable so keyboard users can inspect the position.
+    cell.setAttribute('aria-disabled', String(v!==null || !!outcome));
+    cell.replaceChildren();
+    if (v!==null) {
+      const coin = document.createElement('span');
+      coin.className = v ? 'coin white' : 'coin black';
+      coin.textContent = v ? '1' : '0';
+      cell.append(coin);
+    }
+  });
+  $('undo').disabled = historyMoves.length===0;
+  if (!outcome) message += (turn?'White':'Black') + ' to play';
+  else if (outcome.draw) message += 'Draw';
+  else message += (outcome.winner?'White':'Black') + ' wins. Winning line. ' +
+    outcome.line.map(coordinate).join('. ') + '.';
+  $('status').textContent = message;
+}
+
+$('reset').onclick = reset;
+$('mode').onchange = reset;
+$('undo').onclick = () => {
+  if (!historyMoves.length) return;
+  const move = historyMoves.pop();
+  board = move.board;
+  turn = move.turn;
+  render('Move undone. ');
+  $('board').children[move.i].focus();
+};
+reset();
+</script>
+</html>
