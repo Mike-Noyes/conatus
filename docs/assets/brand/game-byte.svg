@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 18">
+  <defs>
+    <g id="zero">
+      <circle r="8" fill="#171717"/>
+      <circle r="3" fill="none" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g id="one" stroke="#171717" stroke-width="1.5">
+      <circle r="7.25" fill="white"/>
+      <path d="M0 -4V4"/>
+    </g>
+  </defs>
+  <g transform="translate(10 9)">
+    <use href="#zero"/><use href="#zero" x="20"/><use href="#zero" x="40"/><use href="#zero" x="60"/>
+    <use href="#one" x="80"/><use href="#one" x="100"/><use href="#one" x="120"/><use href="#one" x="140"/>
+  </g>
+</svg>
