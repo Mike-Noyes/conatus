@@ -384,3 +384,20 @@ body { overflow-wrap: anywhere; }
   background: url("../brand/game-byte.svg") center / contain no-repeat;
 }
 .game-bytes + h2 { margin-top: .55em; }
+
+.game-guide a.game-play {
+  display: inline-block;
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  color: var(--paper);
+  background: var(--garden);
+}
+.game-spoiler summary {
+  cursor: pointer;
+  color: var(--garden);
+  padding-block: .5rem;
+}
+.game-spoiler summary:focus-visible {
+  outline: 3px solid #ad864b;
+  outline-offset: 4px;
+}
