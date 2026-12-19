@@ -1,6 +1,8 @@
 import { createCoin, showCoin } from "./coin.js";
-import { runMachine } from "./coin-machine-rule.js";
+import { runMachine, controlledExchange } from "./coin-machine-rule.js";
 
+const exchangeOnly = document.querySelector("#machine").dataset.rule === "exchange";
+const step = exchangeOnly ? controlledExchange : runMachine;
 const names = ["Control", "A", "B"];
 const initial = [1, 1, 0];
 const history = [initial];
@@ -57,9 +59,9 @@ function render(message) {
   exchange.classList.toggle("is-active", crossing);
   const activePath = crossing ? exchange : straight;
   activePath.parentNode.append(activePath);
-  route.textContent = crossing
-    ? "Control goes straight. A and B cross."
-    : "Control, A, and B go straight.";
+  route.textContent = exchangeOnly
+    ? (crossing ? "Control stays put. A and B cross." : "All coins stay put.")
+    : (crossing ? "Swap A and B, then flip Control." : "Flip A and B, then flip Control.");
 
   updateHistory();
   showControls();
@@ -128,17 +130,21 @@ async function animateExchange() {
 run.addEventListener("click", async () => {
   if (moving) return;
   const before = history.at(-1);
-  const after = runMachine(before);
+  const after = step(before);
   let message = "A and B stayed in place.";
   if (before[0] && before[1] === before[2]) {
     message = "A and B traded places. Both coins look the same.";
   }
-  if (before[1] !== after[1]) {
+  if (before[0] && before[1] !== after[1]) {
     moving = true;
     showControls();
     await animateExchange();
     moving = false;
     message = "A and B traded places.";
+  }
+  if (!exchangeOnly) {
+    if (!before[0]) message = "A and B flipped.";
+    message += " Control flipped.";
   }
   history.push(after);
   render(message);

@@ -22,7 +22,8 @@
     <div class="bitcoins-intro">
       <a href="../">← Logic Workshop</a>
       <h1>The Coin Machine</h1>
-      <p>Flip a coin, run the machine, and watch what moves.</p>
+      <p>White Control? Swap A and B. Black Control? Flip A and B. Either way, flip Control last.</p>
+      <p>Try the original <a href="../controlled-exchange/">Controlled Exchange</a> too.</p>
     </div>
 
     <noscript><p>Enable JavaScript to try the virtual machine. You can still play with physical BitCoins using the instructions below.</p></noscript>
@@ -88,14 +89,20 @@
       </ul>
       <details>
         <summary>Explore the mathematics</summary>
-        <p>A conditional operation chooses what to do based on a condition. This machine is a Fredkin gate. A white control (1) sends A to B’s place and B to A’s place. A black control (0) leaves them where they are. The control always stays as it was.</p>
-        <p>The machine only moves coins, so it conserves the number of ones. Run it twice and you get the starting arrangement back. It either swaps twice or leaves both targets in place twice. The gate is reversible, and its inverse is the same gate. Every output comes from exactly one input, so the gate is invertible.</p>
+        <p>Each run flips Control, so the two rules take turns. Two runs swap A and B and turn both over. If their faces differ, you’re already home. If they match, it takes two more runs. The white count can change.</p>
+        <p>Read black as 0 and white as 1, in Control, A, B order. Each row loops back to its start.</p>
+        <ul>
+          <li>000 → 111 → 011 → 100 → 000</li>
+          <li>001 → 110 → 001</li>
+          <li>010 → 101 → 010</li>
+        </ul>
+        <p>Every arrangement has exactly one predecessor. To go backwards, flip Control first, then use its restored color to swap or flip A and B.</p>
       </details>
       <details>
         <summary>Play with physical BitCoins</summary>
         <ol>
           <li>Set three BitCoins in a row. Name their places Control, A, and B from left to right. Flip any coins to set up an experiment.</li>
-          <li>Look at Control. If it’s white, trade the coins in places A and B without turning them over. If it’s black, leave them in place. Leave Control alone either way.</li>
+          <li>Look at Control. If it’s white, trade the coins in places A and B without turning them over. If it’s black, turn both A and B over in place. Finish either move by flipping Control.</li>
           <li>Run the machine again or try another starting arrangement. Record each row in your future Creative Notebook.</li>
         </ol>
       </details>
