@@ -340,3 +340,21 @@
     forced-color-adjust: none;
   }
 }
+
+body { overflow-wrap: anywhere; }
+
+.coin-links {
+  gap: .5rem 1.25rem;
+  align-items: center;
+}
+
+.coin-links a {
+  padding-block: .4rem;
+}
+
+.coin-links a:first-child {
+  background: var(--garden);
+  color: var(--paper);
+  padding-inline: 1rem;
+  border-radius: 4px;
+}
