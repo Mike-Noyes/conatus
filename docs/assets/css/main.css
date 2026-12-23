@@ -460,3 +460,12 @@ body { overflow-wrap: anywhere; }
   color: var(--teal);
   text-wrap: balance;
 }
+
+/* Print library */
+.paper { overflow-wrap: anywhere; }
+.paper nav a, .paper article > a { display: block; padding: .35em 0; color: #22635e; }
+.paper h3 { font-size: 1.55em; margin: .5em 0; }
+.paper article { border-top: 2px solid #497972; padding: 1.2em 0; }
+.paper small { color: #275e57; }
+.paper .notice { padding: 1em; background: #e1e9de; border-left: 4px solid #497972; }
+.paper section { margin-block: 2.5em; }
