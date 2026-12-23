@@ -401,3 +401,62 @@ body { overflow-wrap: anywhere; }
   outline: 3px solid #ad864b;
   outline-offset: 4px;
 }
+
+/* Our Philosophy */
+.philosophy {
+  --teal: #326462;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.philosophy main {
+  max-width: 44rem;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.philosophy h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+.philosophy section {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid #c8cbbf;
+}
+.philosophy h2 {
+  margin: 0 0 1.4rem;
+  font-size: 1.9rem;
+  text-wrap: balance;
+}
+.philosophy h2 span {
+  color: var(--teal);
+  font-size: .72em;
+  margin-right: .35em;
+}
+.philosophy figure {
+  margin: 2rem 0;
+  padding-left: clamp(1rem, 3vw, 2rem);
+  border-left: 2px solid #92aaa0;
+}
+.philosophy blockquote {
+  margin: 0 0 .65rem;
+  color: #263d32;
+  font: 1.42rem/1.45 Georgia, serif;
+}
+.philosophy figcaption {
+  color: var(--teal);
+  font-size: .9rem;
+}
+.philosophy .invitation, .philosophy footer {
+  text-align: center;
+}
+.philosophy .invitation p {
+  color: #263d32;
+  font: clamp(1.85rem, 4vw, 3.25rem)/1.2 Georgia, serif;
+  margin: 0;
+}
+.philosophy footer p {
+  margin: 7rem auto 4rem;
+  font: 1.3rem/1.55 Georgia, serif;
+  color: var(--teal);
+  text-wrap: balance;
+}
